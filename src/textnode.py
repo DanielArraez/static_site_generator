@@ -1,5 +1,8 @@
 from enum import Enum
 
+from htmlnode import LeafNode
+
+
 class TextType(Enum):
     # text (plain)
     # **Bold text**
@@ -27,5 +30,23 @@ class TextNode:
 
     def __repr__(self):
         return f"TextNode({self.text}, {self.text_type}, {self.url})"
+
+def text_node_to_html_node(text_node: TextNode) -> LeafNode:
+    # LeafNode(tag, value, prop)
+    match text_node.text_type:
+        case TextType.PLAIN_TEXT.value:
+            return LeafNode(tag=None, value=text_node.text)
+        case TextType.BOLD_TEXT.value:
+            return LeafNode(tag="b", value=text_node.text)
+        case TextType.ITALIC_TEXT.value:
+            return LeafNode(tag="i", value=text_node.text)
+        case TextType.CODE_TEXT.value:
+            return LeafNode(tag="code", value=text_node.text)
+        case TextType.LINK_TEXT.value:
+            return LeafNode(tag="a", value=text_node.text, props={"html": text_node.url})
+        case TextType.IMAGE_TEXT.value:
+            return LeafNode(tag="img", value="", props={"src":text_node.url, "alt":text_node.text})
+        case _:
+            raise Exception("Text type not found")
 
 
