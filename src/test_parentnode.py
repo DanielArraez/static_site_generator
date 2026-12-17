@@ -1,7 +1,7 @@
 import unittest
 from htmlnode import ParentNode, LeafNode
 
-class TestLeafNode(unittest.TestCase):
+class TestParentNode(unittest.TestCase):
     def test_eq(self):
         child_node = LeafNode("span", "child")
         parent_node = ParentNode("div", [child_node])

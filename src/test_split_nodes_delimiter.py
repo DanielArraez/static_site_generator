@@ -3,7 +3,7 @@ from split_nodes_delimiter import split_nodes_delimiter
 from textnode import TextType, TextNode
 
 
-class TestHTMLNode(unittest.TestCase):
+class TestSplit_Nodes_Delimiter(unittest.TestCase):
     def test_eq(self):
 
         node1 = split_nodes_delimiter([
