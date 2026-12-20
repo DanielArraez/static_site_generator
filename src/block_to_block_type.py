@@ -28,7 +28,7 @@ def block_to_block_type(md_block: str) -> BlockType:
             return BlockType.PARAGRAPH
 
     else:
-        raise ValueError("input needs to be a string")
+        raise ValueError("Input needs to be a string")
 
 
 

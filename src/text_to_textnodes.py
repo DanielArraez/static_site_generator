@@ -23,7 +23,7 @@ def text_to_textnodes(text: str) -> list:
 
 
     else:
-        raise ValueError("String argument required")
+        raise ValueError("Input needs to be a string")
 
 
     print(original_node.text)
