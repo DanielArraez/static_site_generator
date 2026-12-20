@@ -33,13 +33,32 @@ A couple of lines of text with
         self.assertListEqual(node3, node3t)
 
 
-        node4 = """
+        node4 = markdown_to_blocks("""
 # this a line
 ## this is another line
-###wowowo, another line!"""
-        node4t = "\n# this a line\n## this is another line\n###wowowo, another line!"
+###wowowo, another line!
+""")
+        node4t = ["# this a line\n## this is another line\n###wowowo, another line!"]
         self.assertEqual(node4, node4t)
 
+        node5 = markdown_to_blocks("""
+        
+        # this a line
+
+
+
+        ## this is another line
+
+
+
+
+        ###wowowo, another line!
+        """)
+        node5t = ["# this a line","## this is another line", "###wowowo, another line!"]
+        self.assertEqual(node5, node5t)
+
+    if __name__ == "__main__":
+        unittest.main()
 
 # text = "This is text with a ![rick roll](https://i.imgur.com/aKaOqIh.gif) and ![obi wan](https://i.imgur.com/fJRm4Vk.jpeg)"
 #

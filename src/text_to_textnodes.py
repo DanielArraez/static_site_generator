@@ -48,3 +48,4 @@ print(text_to_textnodes(texto))
 #     TextNode( and a , plain, None),
 #     TextNode(link, link, https://boot.dev)
 # ]
+
