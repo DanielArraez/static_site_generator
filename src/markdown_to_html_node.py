@@ -1,8 +1,25 @@
 from block_to_block_type import block_to_block_type
+from htmlnode import HTMLNode
 from markdown_to_blocks import markdown_to_blocks
 from block_to_block_type import block_to_block_type
 from text_to_textnodes import text_to_textnodes
+from textnode import text_node_to_html_node
 
+"""
+1. full markdown text needs to be converted in blocks of markdown, hased on "markdown_to_blocks"
+    this will give me blocks of text separated with to scapes "\n\n"
+2. For each block of text, now i need to identify what are they, based on "block_to_block_types"
+    this will give me a new list with just the type.
+    - now i should have w list, one with each block , and 1 with each type, both same size
+3. each block of text, should be added the html code at the beggining <> </>, based on block type
+    - i should have now list of TextNodes, with PLAIN_TEXT type, and some of them CODE_TEXT
+4. text to texnode
+5.textnode to htmlnode
+    - how to use here the leafnode, parent node, and html node?
+
+eventually. all the list of htmlnode needs to be returned with <div></div>    
+
+"""
 
 def markdown_to_html_node(markdown)-> list:
     if isinstance(markdown, str):
@@ -34,4 +51,11 @@ This is another paragraph with _italic_ text and `code` here
 
 """
 
-print(markdown_to_html_node(md))
+# print(markdown_to_html_node(md))
+
+blocks = markdown_to_blocks(md)
+block_types = [block_to_block_type(block) for block in blocks]
+textnodes = [text_to_textnodes(block) for block in blocks]
+htmlnodes = [text_node_to_html_node(textnode) for textnode in textnodes[0]]
+# html = [block_to_block_type(block) for block in html]
+print(HTMLNode("div", md, htmlnodes))
