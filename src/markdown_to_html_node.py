@@ -1,5 +1,5 @@
 from block_to_block_type import block_to_block_type
-from htmlnode import HTMLNode
+from htmlnode import HTMLNode, LeafNode, ParentNode
 from markdown_to_blocks import markdown_to_blocks
 from block_to_block_type import block_to_block_type
 from text_to_textnodes import text_to_textnodes
@@ -58,4 +58,6 @@ block_types = [block_to_block_type(block) for block in blocks]
 textnodes = [text_to_textnodes(block) for block in blocks]
 htmlnodes = [text_node_to_html_node(textnode) for textnode in textnodes[0]]
 # html = [block_to_block_type(block) for block in html]
-print(HTMLNode("div", md, htmlnodes))
+print(ParentNode("div", md, htmlnodes))
+
+# print(LeafNode("div", md).to_html())
