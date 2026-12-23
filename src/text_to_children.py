@@ -26,11 +26,12 @@ def text_to_LeafNode(block: str) -> LeafNode:
         case BlockType.CODE:
             return ParentNode("pre", [LeafNode("code", block[3:-3])])
         case BlockType.QUOTE:
-            return LeafNode("blockquote", "".join(line.replace(">", "") for line in block.splitlines(keepends=True)))
+            return LeafNode("blockquote", "".join(line.replace(">", "", count= 1) for line in block.splitlines(keepends=True)))
         case BlockType.UNORDERED_LIST:
-            return ParentNode("ul", [LeafNode("li", line.replace("- ", "")) for line in block.splitlines(keepends=True)])
+            return ParentNode("ul", [LeafNode("li", line[2:]) for line in block.splitlines(keepends=True)])
+            # return ParentNode("ul", [LeafNode("li", line.replace("- ", "", count=1)) for line in block.splitlines(keepends=True)])
         case BlockType.ORDERED_LIST:
-            return LeafNode("ol", block.replace("\n", " "))
+            return ParentNode("ol", [LeafNode("li", line[3:]) for line in block.splitlines(keepends=True)])
 
 
 
@@ -38,3 +39,8 @@ quote = """1. first line
 2. second line
 3. this is another
 4. liiiine"""
+
+quote_un = """- first line
+- second line
+- this is another
+- liiiine"""
