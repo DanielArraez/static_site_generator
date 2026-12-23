@@ -2,6 +2,7 @@ from block_to_block_type import block_to_block_type
 from htmlnode import HTMLNode, LeafNode, ParentNode
 from markdown_to_blocks import markdown_to_blocks
 from block_to_block_type import block_to_block_type
+from text_to_children import block_to_HTMLNode
 from text_to_textnodes import text_to_textnodes
 from textnode import text_node_to_html_node
 
@@ -23,16 +24,20 @@ eventually. all the list of htmlnode needs to be returned with <div></div>
 
 def markdown_to_html_node(markdown)-> list:
     if isinstance(markdown, str):
-        blocks = markdown_to_blocks(markdown)
-        block_types = [block_to_block_type(block) for block in blocks]
-        textnodes = [text_to_textnodes(block) for block in blocks]
-        # html = [block_to_block_type(block) for block in html]
+        # blocks = markdown_to_blocks(markdown)
+        # block_types = [block_to_block_type(block) for block in blocks]
+        # textnodes = [text_to_textnodes(block) for block in blocks]
+        # # html = [block_to_block_type(block) for block in html]
+
+        return ParentNode("div", children=[block_to_HTMLNode(block) for block in markdown_to_blocks(markdown)])
+        for block in markdown_to_blocks(markdown):
+            return block_to_HTMLNode(block)
 
 
 
         # return blocks
         # return block_types
-        return textnodes
+        # return textnodes
 
 
     else:
@@ -49,6 +54,10 @@ tag here
 
 This is another paragraph with _italic_ text and `code` here
 
+- first line
+- second line
+- this is another
+- liiiine
 """
 
 # print(markdown_to_html_node(md))
@@ -61,3 +70,10 @@ htmlnodes = [text_node_to_html_node(textnode) for textnode in textnodes[0]]
 print(ParentNode("div", md, htmlnodes))
 
 # print(LeafNode("div", md).to_html())
+
+
+"""
+ParentNode("", [text_node_to_html_node(node) for node in text_to_textnodes(ParentNode("div", [text_to_LeafNode(block) for block in blocks]).to_html())]).to_html()
+'<><div><p>This is <b>bolded</b> paragraph text in a p tag here</p><p>This is another paragraph with <i>italic</i> text and <code>code</code> here</p><ul><li>first line\n</li><li>second line\n</li><li>this is another\n</li><li>liiiine</li></ul></div></>'
+
+"""
