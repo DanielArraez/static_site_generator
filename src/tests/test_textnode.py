@@ -52,7 +52,7 @@ class TestTextNode(unittest.TestCase):
         html_nodett4 = text_node_to_html_node(nodett4)
         self.assertEqual(html_nodett4.tag, "a")
         self.assertEqual(html_nodett4.value, "This is a text node")
-        self.assertEqual(html_nodett4.props, {"html": "www.text.net"})
+        self.assertEqual(html_nodett4.props, {"href": "www.text.net"})
 
         nodett5 = TextNode("This is a text node", TextType.IMAGE_TEXT, "www.image.com")
         html_nodett5 = text_node_to_html_node(nodett5)

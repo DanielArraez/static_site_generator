@@ -17,7 +17,7 @@ def block_to_HTMLNode(block: str) -> HTMLNode:
         case BlockType.CODE:
             return ParentNode("pre", [LeafNode("code", block[3:-3])]) # do something with code. see discussion with bootdev chat
         case BlockType.QUOTE:
-            return ParentNode("blockquote", text_to_children("".join(line.replace(">", "", count= 1).lstrip(" ") for line in block.splitlines(keepends=True))))
+            return ParentNode("blockquote", text_to_children("".join(line.replace(">", "", count= 1).lstrip(" ").replace("\n","") for line in block.splitlines(keepends=True))))
         case BlockType.UNORDERED_LIST:
             return ParentNode("ul", [ParentNode("li", text_to_children(line[2:])) for line in block.splitlines(keepends=False)])
         case BlockType.ORDERED_LIST:
