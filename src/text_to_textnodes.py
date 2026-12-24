@@ -24,28 +24,3 @@ def text_to_textnodes(text: str) -> list:
 
     else:
         raise ValueError("Input needs to be a string")
-
-
-    print(original_node.text)
-
-
-
-
-texto = "This is **text** with an _italic_ word and a `code block` and an ![obi wan image](https://i.imgur.com/fJRm4Vk.jpeg) and a [link](https://boot.dev)"
-
-print(text_to_textnodes(texto))
-
-
-# [
-#     TextNode(This is , plain, None),
-#     TextNode(text, bold, None),
-#     TextNode( with an , plain, None),
-#     TextNode(italic, italic, None),
-#     TextNode( word and a , plain, None),
-#     TextNode(code block, code, None),
-#     TextNode( and an , plain, None),
-#     TextNode(obi wan image, image, https://i.imgur.com/fJRm4Vk.jpeg),
-#     TextNode( and a , plain, None),
-#     TextNode(link, link, https://boot.dev)
-# ]
-

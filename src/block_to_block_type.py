@@ -29,18 +29,3 @@ def block_to_block_type(md_block: str) -> BlockType:
 
     else:
         raise ValueError("Input needs to be a string")
-
-
-
-
-#
-# md = """1. line 1
-#         2. line 2
-#         3. line 3
-#         """
-#
-# print(md.split("\n"))
-#
-#
-# all([md_block.split("\n")[i].startswith(f"{i+1}. ") for i in range(len(md_block.split("\n")))]):
-#

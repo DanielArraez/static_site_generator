@@ -1,16 +1,8 @@
 from enum import Enum
-
 from htmlnode import LeafNode
 
 
 class TextType(Enum):
-    # text (plain)
-    # **Bold text**
-    # _Italic text_
-    # `Code text`
-    # Links, in this format: [anchor text](url)
-    # Images, in this format: ![alt text](url)
-
     PLAIN_TEXT = "plain"
     BOLD_TEXT = "bold"
     ITALIC_TEXT = "italic"
@@ -32,7 +24,6 @@ class TextNode:
         return f"TextNode({self.text}, {self.text_type}, {self.url})"
 
 def text_node_to_html_node(text_node: TextNode) -> LeafNode:
-    # LeafNode(tag, value, prop)
     match text_node.text_type:
         case TextType.PLAIN_TEXT.value:
             return LeafNode(tag=None, value=text_node.text)
