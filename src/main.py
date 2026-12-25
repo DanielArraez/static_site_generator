@@ -3,50 +3,36 @@ import shutil
 import pathlib
 
 
-
-
-
-def list_folder_tree(folder: str) -> list[str]:
-    path = "./" + folder
-
-    def recursive(folder_path: str) -> list:
-        dir_list = []
-        if os.path.exists(folder_path):
-            if len(os.listdir(folder_path)) == 0:
-                dir_list.append(folder_path)
-            else:
-                for element in os.listdir(folder_path):
-                    element_path = os.path.join(folder_path, element)
-                    if os.path.isfile(element_path):
-                        dir_list.append(element_path)
-                    elif os.path.isdir(element_path):
-                        dir_list += recursive(element_path)
-            return dir_list
-
-        else:
-            raise ValueError(f"Folder with '{folder}' name does not exists")
-
-    return recursive(path)
-
 def delete_folder(folder:str) -> None:
-    path = "./" + folder
-    for element in os.listdir(path):
-        element_path = os.path.join(path, element)
+    for element in os.listdir(folder):
+        element_path = os.path.join(folder, element)
         if os.path.isfile(element_path):
             pathlib.Path.unlink(element_path)
         if os.path.isdir(element_path):
             shutil.rmtree(element_path)
 
-def copy_files_from_folder_to_folder(from_folder: str, to_folder: str) -> None:
-    path_from = "./" + from_folder
-    path_to = "./" + to_folder
+def recursive_copying(from_folder: str, to_folder: str) -> None:
+    os.makedirs(from_folder, exist_ok=True)
+    os.makedirs(to_folder, exist_ok=True)
 
-    shutil.copytree(from_folder, to_folder, dirs_exist_ok=True)
+    for element in os.listdir(from_folder):
+        source_element = os.path.join(from_folder, element)
+        destination_element = os.path.join(to_folder, element)
+
+        if os.path.isfile(source_element):
+            shutil.copy(source_element, destination_element)
+        elif os.path.isdir(source_element):
+            recursive_copying(source_element, destination_element)
+
 
 def copy_funct(from_folder: str, to_folder: str) -> None:
-    list_folder_tree(from_folder)
     delete_folder(to_folder)
-    copy_files_from_folder_to_folder(from_folder, to_folder)
+    recursive_copying(from_folder, to_folder)
 
 
 copy_funct("static", "public")
+
+
+
+
+
