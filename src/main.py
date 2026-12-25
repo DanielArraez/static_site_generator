@@ -1,9 +1,25 @@
-print("hello world")
-from textnode import TextNode, TextType
+import os
 
-def main():
-    print(TextNode("This is a funny text", TextType.BOLD_TEXT))
-    print(TextNode("Some website link", TextType.LINK_TEXT, "https://www.boot.dev"))
+# static = "./static"
+#
+# print(os.path.exists(static))
+#
+# print(os.listdir(static))
 
+def list_folder_tree(folder: str) -> list:
+    path = "./" + folder
+    dir_list = []
+    if os.path.exists(folder):
+        if len(os.listdir(folder)) == 0:
+            return folder
+        else:
+            for element in os.listdir(folder):
+                element_path = os.path.join(folder, element)
+                if os.path.isfile(element_path):
+                    return element_path
+                elif os.path.isdir(element_path):
+                    dir_list += [list_folder_tree(element_path)]
+        return dir_list
 
-main()
+    else:
+        raise ValueError(f"Folder with '{folder}' name does not exists")
