@@ -1,6 +1,7 @@
 import os
 import shutil
 import pathlib
+from generate_page import generate_page
 
 
 def delete_folder(folder:str) -> None:
@@ -30,7 +31,9 @@ def copy_funct(from_folder: str, to_folder: str) -> None:
     recursive_copying(from_folder, to_folder)
 
 
+
 copy_funct("static", "public")
+generate_page("content/index.md", "template.html", "public/index.html")
 
 
 
