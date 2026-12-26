@@ -4,7 +4,7 @@ from public_folder_preparation import copy_funct
 from generate_pages_recursive import generate_pages_recursive
 
 
-if len(sys.argv) > 0:
+if len(sys.argv) > 1:
     basepath = "/"
 else:
     basepath = sys.argv[1]
